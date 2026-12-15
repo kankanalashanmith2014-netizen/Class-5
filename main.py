@@ -1,42 +1,43 @@
-temperature = int(input("Enter today's temperature in Celsius:  "))
-if temperature < 20 :
-    outfit = "jacket"
-    print("It is cold today")
-    print("Wear a",outfit)
+print("="*4 , "SMART SCHOOL DAY PLANNER" , "="*4 )
+print("Answer 3 quick questions and i will plan your day!\n")
+day   = input("What day is it?(Monday to Sunday): ").strip().capitalize()
+weather   = input("What is the weather?(Sunny / Rainy / Cloudy): ").strip().lower()
+homework   = input("Is your homework done?(Yes / No): \n").strip().lower()
+print("="*6,f"Your plan for {day}","="*6)
+print("-" * 35)
+if day in ("Saturday","Sunday"):
+    print("Day type     :Weekend - enjoy your free time!")
+elif day == "Monday":
+    print("Day type  :First day of the week.pack your weekly planner")
+elif day =="Friday":
+    print("Day type  :Last day of school of the week.Return library books today!")
+elif day in  ("Tuesday","Wednesday","Thursday"):
+    print("Day type  :Regular school day stay focused")
 else:
-    outfit = "t-shirt"
-    print("it is warm today")
-    print("Wear a",outfit)
+    print("Day type  :Day not recognised.Please check the spelling")
 
-is_raining = input("is it raining today? (yes/no):")
-if is_raining =="yes":
-    print("bring an umbrella!")
-wind_speed = int(input("Enter the wind speed in km/h: "))
-if wind_speed > 30:
-    needs_windbreaker = "yes"
-    print("It is windy today" )
-    print("Wear a windbreaker over your",outfit)
+if weather == "sunny" and homework == "yes":
+    print("After school: Head to the park - great weather and homework is done!")
+
+
+if weather == "rainy" or weather == "cloudy":
+    print("Weather tip : Pack your umbrella - it may get wet outside.")
+
+
+if not (homework == "yes"):
+    print("Homework    : Not done yet. Finish it before going out!")
+
+
+if weather == "rainy" and not (homework == "yes"):
+    print("Best plan   : Stay in, finish homework, then watch your favourite show.")
+elif weather == "sunny" and homework == "yes" and not (day in ("Saturday", "Sunday")):
+    print("Best plan   : All set for a great school day - you are prepared!")
+elif day in ("Saturday", "Sunday") and weather == "sunny":
+    print("Best plan   : Perfect weekend weather - head outside and have fun!")
 else:
-    needs_windbreaker = "no"
-    print("It is calm today")
-    print("No windbreaker needed over your",outfit)
+    print("Best plan   : Take it one step at a time - you have got this!")
 
-has_puddles = input("Are there puddles on the ground (yes/no):")
-if has_puddles == "yes":
-    shoes = "boots"
-    print("the ground is wet")
-    print("Wear",shoes)
-else:
-    shoes = "sneakers"
-    print("The ground is dry")
-    print("Wear",shoes)
+print()
+print("Plan complete! Have a wonderful day!")
 
-print("\n")
-print("Weater check complete!")
-print("="*10,"Weather outfit picker","="*10)
-print("Temperature:",temperature)
-print("Outfit Chosen:",outfit)
-print("Raining:",is_raining)
-print("Windbreaker needed:",needs_windbreaker)
-print("Shoes Chosen:",shoes)
-print("="*35)
+    
